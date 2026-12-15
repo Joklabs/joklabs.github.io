@@ -14,6 +14,7 @@ module.exports = require("http")
         html: "text/html",
         css: "text/css",
         js: "application/javascript",
+        avif: "image/avif",
         webp: "image/webp",
         svg: "image/svg+xml",
         woff2: "font/woff2",
