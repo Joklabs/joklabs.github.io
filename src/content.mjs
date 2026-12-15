@@ -120,7 +120,7 @@ export const labels = {
 export const faq = [
   [
     "Comment installer un addon ?|How do I install an addon?",
-    "Ferme le jeu, télécharge le fichier correspondant à ton client sur CurseForge et décompresse-le dans Interface/AddOns. Vérifie que le fichier .toc est directement dans le dossier de l’addon. Relance le jeu et active l’addon sur l’écran des personnages.|Close the game, download the file for your client from CurseForge and extract it to Interface/AddOns. Make sure the .toc file is directly inside the addon folder. Restart the game and enable the addon on the character screen.",
+    "Installe <a href='https://www.curseforge.com/download/app'>l’application CurseForge</a> si nécessaire. Dans l’application, sélectionne World of Warcraft puis WoW Forever. Recherche l’addon et clique sur « Installer ». Depuis Firefox, tu peux aussi choisir « Install via App » sur la fiche CurseForge de l’addon et autoriser l’ouverture de l’application. CurseForge place automatiquement l’addon dans le dossier du jeu.|Install the <a href='https://www.curseforge.com/download/app'>CurseForge app</a> if needed. In the app, select World of Warcraft, then WoW Forever. Find the addon and click “Install”. In Firefox, you can also choose “Install via App” on the addon’s CurseForge page and allow the app to open. CurseForge automatically puts the addon in the game folder.",
   ],
   [
     "Puis-je utiliser ces addons sur Retail ou Classic ?|Can I use these addons on Retail or Classic?",
