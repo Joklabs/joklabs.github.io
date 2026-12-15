@@ -135,7 +135,7 @@ ${split("gold", "CrafterFinder 2.0", `<p>${t(all[0].intro)}</p><p>${t("Version p
   ) => `<section class="reading"><h2>${t(p.slug ? "Fonctionnalités publiques|Public features" : p.version ? "Version de travail|Development build" : "Vision du projet|Project vision")}</h2><ul>${p.features.map((f) => `<li>${t(f)}</li>`).join("")}</ul>
 ${p.beta ? `<h3>${t("Bêta interne|Internal beta")}</h3><p>${t(p.beta)}</p>` : ""}
 ${gallery(p)}
-<h2>Installation</h2><p>${p.slug ? t(faq[0][1]) + " " + t("Commande en jeu|Chat command") + " <code>" + p.command + "</code>" : t("Les instructions seront disponibles dès qu’une distribution publique sera confirmée.|Instructions will follow once a public release is confirmed.")}</p>
+<h2>Installation</h2><p>${p.slug ? t(faq[0][1]).replace(cf+"members/joklabs/projects",source(p)) : t("Les instructions seront disponibles dès qu’une distribution publique sera confirmée.|Instructions will follow once a public release is confirmed.")}</p>
 <h2 id="log">${name("changelog")}</h2>${p.date ? `<small>${date(p.date)}</small>` : ""}<p>${t(p.change)}</p>
 <h2>Roadmap</h2><p>${t(p.plan)}</p><h2>FAQ</h2>${questions([[p.q, p.a], faq[3]])}<div class="actions">${btn(url("support"), "Support")}${btn(url("addons"), "Catalogue|Catalog")}</div></section>`;
   const pages = {
@@ -213,7 +213,7 @@ ${gallery(p)}
     const list = () =>
       `<div class="rows">${all.map((item) => `<a href="${url(item.id)}${id === "changelog" ? "#log" : ""}"><img width="90" height="90" loading="lazy" alt="" src="${logo(item, true)}"><div><small>${id === "changelog" ? version(item) : status(item)}</small><h3>${item.name}</h3>${t(id === "roadmap" ? item.plan : item.change)}</div>${icon("arrow")}</a>`).join("")}</div>`;
     const meta = p
-      ? `<p class="meta">${p.beta ? t("Version publique|Public release") : status(p)} · ${version(p)}${p.beta ? t(" · 2.0 en bêta| · 2.0 in beta") : ""}<br>${t("Compatibilité|Compatibility")} · ${p.slug ? "WoW Forever 1.60.1" : p.version ? "WoW Forever (16001)" : t("À définir|To be determined")}</p>${p.slug ? btn(source(p), t("Voir sur CurseForge|View on CurseForge") + (p.beta ? " · 1.5.3" : ""), "up", "primary") : ""}`
+      ? `<p class="meta">${p.beta ? t("Version publique|Public release") : status(p)} · ${version(p)}${p.beta ? t(" · 2.0 en bêta| · 2.0 in beta") : ""}<br>${t("Compatibilité|Compatibility")} · ${p.slug ? "WoW Forever 1.60.1" : p.version ? "WoW Forever (16001)" : t("À définir|To be determined")}</p>${p.slug ? btn(source(p), t("Télécharger sur CurseForge|Download on CurseForge"), "up", "primary") : ""}`
       : "";
     const banner = `<section class="banner ${p || pic ? "wide" : ""}" style="--accent:${p?.color ?? "#923ae3"}"><div><small>${p ? t(p.category) : "Joklabs"}</small><h1>${t(title)}</h1><p>${t(desc)}</p>${meta}</div>${p ? `<img fetchpriority="high" src="${logo(p)}" alt="${p.name}">` : pic ? art(pic, "", false) : ""}</section>`;
     urls.push(canonical);
