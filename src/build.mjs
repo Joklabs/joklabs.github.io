@@ -63,7 +63,12 @@ for (const lang of languages) {
   const heading = (s) => `<h2 class="heading">${gem}${t(s)}${gem}</h2>`;
   const brand = `<a class="brand" href="${url("home")}"><img src="/assets/branding/flask.svg" alt="">Joklabs</a>`;
   const nav = ["home", "addons", "news", "roadmap", "about", "support"];
-  const community = `<div class="actions">${btn(cf + "members/joklabs/projects", "CurseForge", "up", "primary")}${btn(github, "GitHub", "up")}</div>`;
+  const socials = [
+    ["Discord", "https://discord.gg/BWNpbNqcbw"],
+    ["TikTok", "https://www.tiktok.com/@joklabs"],
+    ["YouTube", "https://www.youtube.com/channel/UCq5UomG5KiuaNPgQhv4zz7w"],
+  ];
+  const community = `<div class="actions socials">${socials.map(([name, href]) => `<a class="btn ${name === "Discord" ? "primary" : ""}" href="${href}"><img width="23" height="23" alt="" src="/assets/icons/${name.toLowerCase()}.svg">${name} ${icon("up")}</a>`).join("")}</div><div class="actions">${btn(cf + "members/joklabs/projects", "CurseForge", "up")}${btn(github, "GitHub", "up")}</div>`;
   const motto = t("Forgé pour les aventuriers.|Forged for adventurers.")
     .normalize()
     .toUpperCase();
@@ -93,7 +98,7 @@ for (const lang of languages) {
       "Dans le laboratoire|Inside the laboratory",
       `<p>${t(studio)}</p><h3>${t("Notre philosophie|Our philosophy")}</h3><p>${t(philosophy)}</p>${btn(url("about"), "Découvrir le studio|Meet the studio")}`,
     );
-  const join = `<section class="join">${heading("Communauté|Community")}${community}</section>`;
+  const join = `<section id="community" class="join">${heading("Communauté|Community")}${community}</section>`;
   const home = () => `<section class="hero">
 <div class="ring" aria-hidden="true">${[..."ᚨᛞᛉᛟᚱᚷᛗᚲᛃᚾᛒᚦᚨᛞᛉᛟᚱᚷᛗᚲᛃᚾᛒᚦ"].map((r, i) => `<b style="transform:rotate(${15 * i}deg)">${r}</b>`).join("")}</div>
 <div class="mage">${art("mage", t("Le mage de Joklabs et son dragon violet|The Joklabs mage and his violet dragon"), false)}</div>
@@ -135,7 +140,7 @@ ${split("gold", "CrafterFinder 2.0", `<p>${t(all[0].intro)}</p><p>${t("Version p
   ) => `<section class="reading"><h2>${t(p.slug ? "Fonctionnalités publiques|Public features" : p.version ? "Version de travail|Development build" : "Vision du projet|Project vision")}</h2><ul>${p.features.map((f) => `<li>${t(f)}</li>`).join("")}</ul>
 ${p.beta ? `<h3>${t("Bêta interne|Internal beta")}</h3><p>${t(p.beta)}</p>` : ""}
 ${gallery(p)}
-<h2>Installation</h2><p>${p.slug ? t(faq[0][1]).replace(cf+"members/joklabs/projects",source(p)) : t("Les instructions seront disponibles dès qu’une distribution publique sera confirmée.|Instructions will follow once a public release is confirmed.")}</p>
+<h2>Installation</h2><p>${p.slug ? t(faq[0][1]).replace(cf + "members/joklabs/projects", source(p)) : t("Les instructions seront disponibles dès qu’une distribution publique sera confirmée.|Instructions will follow once a public release is confirmed.")}</p>
 <h2 id="log">${name("changelog")}</h2>${p.date ? `<small>${date(p.date)}</small>` : ""}<p>${t(p.change)}</p>
 <h2>Roadmap</h2><p>${t(p.plan)}</p><h2>FAQ</h2>${questions([[p.q, p.a], faq[3]])}<div class="actions">${btn(url("support"), "Support")}${btn(url("addons"), "Catalogue|Catalog")}</div></section>`;
   const pages = {

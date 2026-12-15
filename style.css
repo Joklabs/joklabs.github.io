@@ -1302,3 +1302,10 @@ main > .rows {
     width: 64px;
   }
 }
+
+.socials { margin-bottom: 16px; }
+@media (max-width: 720px) {
+  .join .actions { gap: 12px; }
+  .join .btn { width: min(100%, 260px); }
+  .socials { margin-bottom: 12px; }
+}
