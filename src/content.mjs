@@ -10,7 +10,7 @@ export const projects = [
     date: "2026-11-29",
     command: "/cf",
     intro:
-      "Cherche une recette, retrouve les artisans qui la connaissent et contacte-les en jeu. L’annuaire s’enrichit au fil des rencontres sur ton royaume.|Look up a recipe, find the artisans who know it and whisper them in game. Your directory grows as you meet other players on your realm.",
+      "CrafterFinder 2.0 prépare un assistant économique pour WoW Forever. La version publique te permet déjà de rechercher une recette et de contacter un artisan.|CrafterFinder 2.0 is evolving into an economy assistant for WoW Forever. The public release already lets you look up a recipe and whisper a crafter.",
     features: [
       "Parcours les métiers et les fiches des artisans qui partagent leurs recettes.|Browse professions and profiles of artisans who share their recipes.",
       "Scanne les recettes apprises par ton personnage et retrouve tes artisans favoris.|Scan your character’s learned recipes and save trusted crafters as favorites.",
@@ -18,7 +18,7 @@ export const projects = [
     ],
     change:
       "Les recettes sont regroupées par catégorie. Clique sur un titre pour replier la liste.|Recipes are grouped by category. Click a heading to collapse its list.",
-    beta: "La branche 2.0.1-beta.1 intègre la nouvelle interface, l’atelier de calcul des composants et un module d’inventaire. La couverture de la banque reste à vérifier.|The 2.0.1-beta.1 branch includes the new interface, a materials calculator and an inventory module. Bank coverage still needs verification.",
+    beta: "Le code de la bêta contient le calcul des composants, la lecture des sacs et un relevé de la banque à son ouverture. La validation en jeu reste à compléter.|Beta code includes a materials calculator, bag scanning and a bank snapshot when opened. In-game verification is still pending.",
     plan: "Les pistes économiques pour la 2.0 incluent l’analyse de l’hôtel des ventes, l’historique des prix, Vendor Sniper, Vendor Craft et Craft Profit. Ces outils ne sont pas annoncés dans la version publique.|Economic tools under consideration for 2.0 include auction house analysis, price history, Vendor Sniper, Vendor Craft and Craft Profit. These tools are outside the published feature list.",
     q: "Pourquoi mon annuaire est-il presque vide ?|Why is my directory nearly empty?",
     a: "Les données viennent des autres utilisateurs rencontrés. Laisse l’addon actif et ouvre tes métiers pour partager tes propres recettes.|Data comes from other users you encounter. Keep the addon enabled and open your professions to share your own recipes.",
@@ -106,6 +106,7 @@ export const projects = [
   },
 ];
 export const labels = {
+  downloads: "Téléchargements|Downloads",
   home: "Accueil|Home",
   addons: "Addons",
   news: "Actualités|News",

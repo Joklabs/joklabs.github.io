@@ -99,6 +99,21 @@ const dragon = $("#dragon"),
   bubble = $("#bubble"),
   toggle = $("#toggle"),
   aside = $("aside");
+const moods = [0, 1, 2, 3, 9, 4, 5, 6, 7, 8];
+let sequence = [];
+function react(i) {
+  const mood =
+    { 35: 9, 36: 8, 43: 5, 45: 9, 47: 4 }[i] ?? moods[(clicks - 1) % 10];
+  dragon.querySelector("img").src =
+    "/assets/dragon/" + (mood || "companion") + ".webp";
+}
+function nextLine() {
+  if (!sequence.length)
+    sequence = data.lines
+      .map((_, i) => i)
+      .filter((i) => ![data.hint, 35, 36].includes(i));
+  return sequence.splice(Math.floor(Math.random() * sequence.length), 1)[0];
+}
 let timer,
   clicks = 0;
 function hide() {
@@ -108,6 +123,7 @@ function hide() {
 }
 function say(index) {
   hide();
+  react(index);
   bubble.hidden = false;
   dragon.setAttribute("aria-expanded", true);
   $("#bubble span").textContent = data.lines[index];
@@ -153,8 +169,8 @@ dragon.onclick = () => {
     return;
   }
   clicks++;
-  const special = clicks % 10 === 0 ? 36 : clicks % 5 === 0 ? 35 : 0;
-  say(special || (data.hint + (clicks - 1) * 13) % 35);
+  const special = clicks === 5 ? 35 : clicks === 10 ? 36 : 0;
+  say(special || nextLine());
   if (special) {
     document.body.classList.add("gold");
     setTimeout(() => document.body.classList.remove("gold"), 4500);
@@ -177,7 +193,7 @@ if (!motion.matches) {
       }
     }),
   );
-  many(".split,.join,.plans").forEach((e) => {
+  many(".split,.join,.lab,.economic,.journal,.focus").forEach((e) => {
     e.classList.add("waiting");
     observer.observe(e);
   });
@@ -191,3 +207,23 @@ if (!motion.matches) {
         );
     };
 }
+
+if ($("#topic")) {
+  function filterNews() {
+    let count = 0;
+    many("[data-topic]").forEach((item) => {
+      item.hidden = ["topic", "project"].some(
+        (k) => $("#" + k).value && $("#" + k).value !== item.dataset[k],
+      );
+      if (!item.hidden) count++;
+    });
+    $("#none").hidden = !!count;
+  }
+  $("#topic").onchange = $("#project").onchange = filterNews;
+}
+
+window.addEventListener(
+  "scroll",
+  () => aside.classList.toggle("docked", scrollY > 250),
+  { passive: true },
+);

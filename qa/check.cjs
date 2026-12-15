@@ -198,6 +198,8 @@ const errors = [],
     await click(".copy .primary");
     await p.waitForURL(base + "/addons/");
     await p.fill("input[type=search]", "economie");
+    assert.equal(await p.locator(".card:visible").count(), 2);
+    await p.fill("input[type=search]", "metiers");
     assert.equal(await p.locator(".card:visible").count(), 1);
     await p.selectOption("#state", "dev");
     assert.equal(await p.locator(".card:visible").count(), 0);
@@ -205,7 +207,7 @@ const errors = [],
     assert.equal(await p.locator(".card:visible").count(), 2);
     await p.selectOption("#category", "twinkguard");
     assert.equal(await p.locator(".card:visible").count(), 1);
-    await click(".card:visible");
+    await click(".card:visible .emblem");
     await p.waitForURL("**/addons/twinkguard/");
     await click("#share");
     assert.equal(
@@ -215,10 +217,37 @@ const errors = [],
     await go("/");
     await click(".copy .btn:last-child");
     await p.waitForURL("**/about/");
+    await go("/news/");
+    await p.selectOption("#topic", "1");
+    assert.equal(await p.locator("[data-topic]:visible").count(), 1);
+    await p.selectOption("#project", "rollguard");
+    assert(await p.isVisible("#none"));
+    await p.selectOption("#topic", "0");
+    assert.equal(await p.locator("[data-topic]:visible").count(), 1);
+    for (const prefix of ["/", "/en/"]) {
+      await go(prefix + "downloads/");
+      assert.equal(
+        await p.locator('.download-list a[href*="curseforge.com"]').count(),
+        3,
+      );
+      assert.equal(await p.locator(".download-list article").count(), 5);
+      await go(prefix);
+      assert.equal(await p.locator("#community a").count(), 5);
+      await click('footer a[href="#top"]');
+      assert.equal(await p.evaluate(() => scrollY), 0);
+      const seen = new Set();
+      for (let n = 0; n < 12; n++) {
+        await click("#dragon");
+        await p.locator("#dragon img").evaluate((i) => i.decode());
+        seen.add(await p.locator("#bubble span").innerText());
+      }
+      assert.equal(seen.size, 12);
+      await p.keyboard.press("Escape");
+    }
     if (live) {
       for (let file of fs
         .readdirSync("assets", { recursive: true })
-        .filter((x) => /\.(webp|svg|woff2)$/.test(x))) {
+        .filter((x) => /\.(webp|avif|svg|woff2)$/.test(x))) {
         let path = "assets/" + file.replaceAll("\\", "/");
         let response = await ctx.request.get(base + "/" + path);
         assert(response.ok(), path);
