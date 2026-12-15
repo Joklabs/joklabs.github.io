@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://joklabs.github.io/sitemap.xml
